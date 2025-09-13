@@ -1,14 +1,31 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { Shield, Settings, BarChart3, Users, LogOut } from "lucide-react";
+import { PlansManagement } from "@/components/admin/PlansManagement";
+import { UserManagement } from "@/components/admin/UserManagement";
+import { Analytics } from "@/components/admin/Analytics";
 
 export default function AdminPortal() {
   const navigate = useNavigate();
+  const [currentView, setCurrentView] = useState<"dashboard" | "plans" | "users" | "analytics">("dashboard");
 
   const handleLogout = () => {
     navigate("/");
   };
+
+  if (currentView === "plans") {
+    return <PlansManagement onBack={() => setCurrentView("dashboard")} />;
+  }
+
+  if (currentView === "users") {
+    return <UserManagement onBack={() => setCurrentView("dashboard")} />;
+  }
+
+  if (currentView === "analytics") {
+    return <Analytics onBack={() => setCurrentView("dashboard")} />;
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -44,7 +61,7 @@ export default function AdminPortal() {
 
           {/* Quick Actions */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="p-6 shadow-medium hover:shadow-large transition-all">
+            <Card className="p-6 shadow-medium hover:shadow-large transition-all cursor-pointer" onClick={() => setCurrentView("plans")}>
               <div className="space-y-4">
                 <Settings className="w-10 h-10 text-warning" />
                 <div>
@@ -59,7 +76,7 @@ export default function AdminPortal() {
               </div>
             </Card>
 
-            <Card className="p-6 shadow-medium hover:shadow-large transition-all">
+            <Card className="p-6 shadow-medium hover:shadow-large transition-all cursor-pointer" onClick={() => setCurrentView("users")}>
               <div className="space-y-4">
                 <Users className="w-10 h-10 text-primary" />
                 <div>
@@ -74,7 +91,7 @@ export default function AdminPortal() {
               </div>
             </Card>
 
-            <Card className="p-6 shadow-medium hover:shadow-large transition-all">
+            <Card className="p-6 shadow-medium hover:shadow-large transition-all cursor-pointer" onClick={() => setCurrentView("analytics")}>
               <div className="space-y-4">
                 <BarChart3 className="w-10 h-10 text-success" />
                 <div>
@@ -101,6 +118,59 @@ export default function AdminPortal() {
                 <Button className="w-full" variant="outline">
                   Manage Offers
                 </Button>
+              </div>
+            </Card>
+          </div>
+
+          {/* System Overview */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Key Metrics */}
+            <Card className="lg:col-span-2 p-6">
+              <h3 className="text-xl font-semibold text-foreground mb-4">
+                System Overview
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="text-center">
+                  <p className="text-2xl font-bold text-primary">100</p>
+                  <p className="text-sm text-muted-foreground">Total Users</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-2xl font-bold text-success">68</p>
+                  <p className="text-sm text-muted-foreground">Active Users</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-2xl font-bold text-warning">100</p>
+                  <p className="text-sm text-muted-foreground">Total Plans</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-2xl font-bold text-accent">56</p>
+                  <p className="text-sm text-muted-foreground">Active Subs</p>
+                </div>
+              </div>
+            </Card>
+
+            {/* Quick Stats */}
+            <Card className="p-6">
+              <h3 className="text-lg font-semibold text-foreground mb-4">
+                Today's Activity
+              </h3>
+              <div className="space-y-3">
+                <div className="flex justify-between">
+                  <span className="text-sm text-muted-foreground">New Users</span>
+                  <span className="font-medium text-success">+3</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm text-muted-foreground">New Subscriptions</span>
+                  <span className="font-medium text-primary">+5</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm text-muted-foreground">Plan Changes</span>
+                  <span className="font-medium text-warning">2</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm text-muted-foreground">Cancellations</span>
+                  <span className="font-medium text-destructive">1</span>
+                </div>
               </div>
             </Card>
           </div>
